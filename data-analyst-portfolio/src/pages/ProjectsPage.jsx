@@ -53,8 +53,9 @@ export default function ProjectsPage() {
             </h1>
             <div className="page-intro-bottom">
               <p>
-                Retail intelligence, forensic analysis, marketing decisions,
-                AI-assisted learning, and emergency handoff workflows.
+                Change data capture, retail demand, human-reviewed AI, forensic
+                analysis, data storytelling, agentic planning, and marketing
+                analytics.
               </p>
               <a
                 className="text-link"

@@ -463,8 +463,62 @@ summary:focus-visible {
 }
 .selected-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.pipeline-visual {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  border-radius: 6px;
+  background: var(--dark);
+  color: white;
+}
+.container > .pipeline-visual {
+  min-height: 220px;
+  padding: 26px;
+}
+.pipeline-visual figcaption {
+  font-weight: 600;
+  font-size: 15px;
+}
+.pipeline-visual ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+}
+.pipeline-visual li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--highlight);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.pipeline-visual li svg {
+  flex-shrink: 0;
+}
+.pipeline-visual li span {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid var(--dark-line);
+  border-radius: 4px;
+}
+.about-build {
+  margin-top: 24px;
+}
+.about-build h2 {
+  font-size: 16px;
+}
+.education-coursework {
+  margin-top: 8px;
 }
 .selected-project {
   display: block;

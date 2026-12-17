@@ -12,7 +12,7 @@ export function getMetadata(pathname) {
   const defaults = {
     title: "Sai Praneeth | Data Analytics & Engineering",
     description:
-      "Sai Praneeth builds SQL pipelines, tested data models, dashboards, and Azure apps with human review. Explore project case studies and role-specific resumes.",
+      "Sai Praneeth Kathi Moksha Gnana builds with SQL, Python, dbt, Databricks, Snowflake, BigQuery, Tableau, and Azure. Explore CDC, retail forecasting, and human-reviewed AI.",
     image: siteOrigin + siteData.profileImage,
     url: siteOrigin + (pathname.replace(/\/+$/, "") || "/"),
     type: "website",
@@ -22,7 +22,9 @@ export function getMetadata(pathname) {
       ...defaults,
       title: `${route.project.shortTitle} | Sai Praneeth`,
       description: route.project.impact,
-      image: siteOrigin + route.project.image,
+      image: route.project.image
+        ? siteOrigin + route.project.image
+        : defaults.image,
       type: "article",
     };
   if (route.type === "projects")
@@ -30,15 +32,17 @@ export function getMetadata(pathname) {
       ...defaults,
       title: "Projects | Sai Praneeth",
       description:
-        "Explore RetailIQ, Forensic Analytics, EMS Command, Mixalyzer, and NexGen through technical case studies, product screenshots, demos, and source links.",
-      image: siteOrigin + siteData.projects[0].image,
+        "Seven case studies in change data capture, retail forecasting, human-reviewed AI, forensic testing, Tableau storytelling, agentic planning, and marketing analytics.",
+      image:
+        siteOrigin +
+        siteData.projects.find((project) => project.slug === "retailiq").image,
     };
   if (route.type === "about")
     return {
       ...defaults,
       title: "About & Experience | Sai Praneeth",
       description:
-        "Sai Praneeth's experience in retail analytics, behavioral research, AI teaching, and technical leadership on the Microsoft-sponsored EMS Command capstone.",
+        "Sai Praneeth's experience in retail analytics, consulting, behavioral research, AI teaching, and Azure development for a Microsoft-sponsored UMD Smith capstone.",
     };
   if (route.type === "not-found")
     return {

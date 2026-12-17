@@ -14,6 +14,7 @@ import SectionHeading from "../components/SectionHeading";
 import SkillBadge from "../components/SkillBadge";
 import Contact from "../components/Contact";
 import ButtonLink from "../components/ButtonLink";
+import ProjectVisual from "../components/ProjectVisual";
 export default function HomePage() {
   const reduced = useReducedMotion();
   const featuredProjects = siteData.projects.filter(
@@ -24,7 +25,7 @@ export default function HomePage() {
       <section className="intro">
         <div className="container">
           <div className="intro-top">
-            <p className="eyebrow">Analytics / Engineering / Applied AI</p>
+            <p className="eyebrow">Analytics / Data Engineering / Applied AI</p>
             <span className="location-label">{siteData.location}</span>
           </div>
           <Motion.div
@@ -98,7 +99,9 @@ export default function HomePage() {
           </Motion.div>
           <div className="intro-bottom">
             <span>
-              {siteData.targetRoleTitles.join(" / ")}
+              MS in Information Systems and AI, UMD Smith, December 2026. Open
+              to full-time {new Intl.ListFormat("en-US").format(siteData.targetRoleTitles)}{" "}
+              roles from January 2027.
             </span>
             <a href="#selected-work">
               Selected work <FiArrowDown aria-hidden="true" />
@@ -112,7 +115,7 @@ export default function HomePage() {
             <SectionHeading
               number="01"
               title="Selected work"
-              description="Retail analytics and AI-assisted workflows"
+              description="Selected projects"
             >
               <a className="text-link" href="/projects">
                 All projects <FiArrowUpRight />
@@ -127,13 +130,7 @@ export default function HomePage() {
                   href={`/projects/${project.slug}`}
                 >
                   <div className={`project-image project-${project.slug}`}>
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      width="1280"
-                      height="720"
-                      loading="lazy"
-                    />
+                    <ProjectVisual project={project} />
                     <span className="image-cta">
                       <FiArrowUpRight aria-hidden="true" />
                     </span>

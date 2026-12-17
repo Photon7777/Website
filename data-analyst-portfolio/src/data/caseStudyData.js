@@ -1,81 +1,87 @@
 export const projectDetails = {
-  retailiq: {
-    discipline: "Data engineering / Analytics engineering",
-    focus: ["analysis", "analytics", "engineering", "ai"],
-    role: "Platform architecture & implementation",
-    context: "Independent data product",
-    resultTitle: "A complete path from source data to decisions.",
+  "erp-cdc-lakehouse": {
+    discipline: "Data engineering / Databricks",
+    focus: ["engineering", "analytics"],
+    role: "Pipeline design and validation",
+    context: "Independent project / December 2026",
+    resultTitle: "Every full replay matched the answer key.",
+    ownership:
+      "I designed the pipeline, fault scenarios, answer key, and controls. Claude Code wrote most of the implementation. I made the go/no-go decisions and checked the outputs against the answer key.",
     decisions: [
       {
-        title: "Separate the data layers",
-        text: "Snowflake and dbt separate raw ingestion, typed staging, and reporting marts. The dashboard consumes governed models instead of rebuilding business logic in the interface.",
+        title: "Reconcile every drop",
+        text: "Bronze uses Auto Loader with checkpoints and schema evolution. Each drop's counts and totals are checked against its manifest. The landing script accepts expected filenames and reports skipped copies.",
       },
       {
-        title: "Make quality part of the model",
-        text: "Source and model tests check required fields, uniqueness, and relationships. Source-file and load timestamps keep the data traceable.",
+        title: "Make replays safe",
+        text: "Silver keeps one change per key, applies only newer sequences, and retains deletes as tombstones. Lakeflow AUTO CDC generated 343 history versions for 320 customers.",
       },
       {
-        title: "Constrain AI to the evidence",
-        text: "The AI analyst uses approved marts, read-only SQL, row limits, and visible query traceability. The public application runs on Cloud Run; Airflow and Kafka are optional local workflows.",
+        title: "Validate point-in-time reporting",
+        text: "Gold uses order-date exchange rates and customer segments. A 0.02 per-row tolerance handles rounding, with an exact check on aggregate totals.",
+      },
+      {
+        title: "Stop on unexplained failures",
+        text: "Each check logs PASS, WARN, or FAIL with a run ID. FAIL stops the Databricks Job. An Asset Bundle defines the Job and pipeline, and GitHub Actions runs 11 generator and answer-key tests.",
       },
     ],
     validation:
-      "A Random Forest model achieved 12.9% weighted absolute percentage error (WAPE) on an 84K-row holdout set. Seventy-seven declared dbt checks cover source integrity and model relationships. The repository includes Python tests, a data dictionary, pipeline runbooks, and deployment documentation.",
+      "All 11 loads succeeded. Silver passed all 24 answer-key checks and Gold passed all nine, including all 27 quarter-segment revenue rows. All five out-of-order updates resolved correctly, and replaying a drop changed zero rows.",
     limits:
-      "The retail source is the Walmart forecasting dataset. Inventory and weather enrichment include synthetic data. Forecasting is a baseline demonstration; project scale does not represent production customers or a measured business uplift.",
-    evidenceUrl:
-      "https://github.com/Photon7777/retailiq-demand-intelligence/blob/abf2eb512c9d905d0c43382ce60b0764914b1009/docs/portfolio_walkthrough.md",
-    evidenceLabel: "Architecture & implementation notes",
+      "The project uses synthetic SAP-style data and Databricks Free Edition. Access grants are defined in the repo and require a workspace with groups. The customer-name mask function works in the demo.",
+    evidenceUrl: "https://github.com/Photon7777/erp-cdc-lakehouse",
+    evidenceLabel: "Source, replay scripts, and validation",
   },
-  "forensic-analytics-dashboard": {
-    discipline: "Data analysis / Forensic analytics",
-    focus: ["analysis"],
-    role: "Data analysis & dashboard development",
-    context: "EY x UMD challenge",
-    resultTitle: "Explainable findings, ready for investigation.",
+  retailiq: {
+    discipline: "Analytics engineering / Data engineering",
+    focus: ["analysis", "analytics", "engineering", "ai"],
+    role: "Original build and migration validation",
+    context: "Independent project / Public Kaggle data",
+    resultTitle: "A retail platform with a tested migration.",
+    ownership:
+      "I built the original platform. For the Databricks migration, Claude Code wrote most of the implementation. I designed the reconciliation controls and checked the results against the pre-migration baseline.",
     decisions: [
       {
-        title: "Start with the investigator",
-        text: "The Streamlit workflow organizes evidence review and triage around business questions, with repeatable checks behind each finding.",
+        title: "Keep forecasting evaluation time-based",
+        text: "Hold out the final 20% of weeks by date to prevent future weeks from leaking into training.",
       },
       {
-        title: "Use explainable validation",
-        text: "Chronology checks and field-level rules expose why a record is flagged. Pandas analysis supports invoice, assignment, and sales-timing investigation.",
+        title: "Separate the deployed stack from the migration",
+        text: "The Cloud Run demo reads Snowflake marts using key-pair authentication via Secret Manager. On a separate branch, Auto Loader lands data in Bronze, a deduplicated Silver layer feeds dbt on Delta, and Unity Catalog organizes the warehouse.",
       },
       {
-        title: "Keep findings in context",
-        text: "Invoice timing violations and line-item anomalies are presented as separate findings, so their different units and denominators stay clear.",
+        title: "Gate the migration on reconciliation",
+        text: "The migration checks counts, row hashes, and sales for 135 store-year groups. This surfaced a 32-bit float precision loss and an off-by-one day-of-week issue.",
       },
     ],
     validation:
-      "The analysis identified timing violations in 45.2% of invoices and 818 pre-release anomalies across 4,673 line items. The challenge recognized the work with the Best Data Scientist award.",
+      "The Random Forest forecast recorded 12.9% weighted absolute percentage error (WAPE) on an 84K-row time-based holdout. The migration passed 83 of 83 dbt models and tests. Duplicate delivery landed 843,140 Bronze rows and retained exactly 421,570 in Silver and Gold. A seeded bad input triggered four failures and stopped the Job.",
     limits:
-      "These results describe the challenge dataset. An anomaly flag identifies evidence to investigate; it does not establish fraud by itself.",
-    evidenceUrl: "https://github.com/Photon7777/EY_APP",
-    evidenceLabel: "Investigation logic & source",
+      "The Databricks migration is in an open pull request. The public demo uses the original Snowflake stack. Inventory and weather enrichment include synthetic data.",
+    evidenceUrl:
+      "https://github.com/Photon7777/retailiq-demand-intelligence/pull/1",
+    evidenceLabel: "Databricks migration pull request",
   },
   "ems-command": {
     discipline: "Applied AI / Cloud engineering",
     focus: ["ai", "engineering"],
-    role: "Project lead & full-stack developer",
-    context: "UMD Smith MSIS client capstone",
-    resultTitle: "A working walkthrough from narrative to reviewed handoff.",
+    role: "Sole contributor to the Azure build",
+    context: "Microsoft-sponsored UMD Smith capstone / Five-person team",
+    resultTitle: "From a local prototype to a tested Azure deployment.",
+    ownership:
+      "I built the React and Vite prototype, the local FastAPI MVP with SQLite, Ollama, and Whisper, and the Azure version across eight phases. The team co-developed the requirements, 13-entity data model, data-flow diagram, CRUD matrix, and five-agent architecture.",
     decisions: [
       {
-        title: "Keep AI drafts tied to their source",
-        text: "The interface shows evidence alongside proposed intake fields so a person can correct and verify them. The FastAPI backend enforces EMT, administrator, and read-only observer permissions and records who took each action.",
+        title: "Keep approvals in human hands",
+        text: "Reviewers verify the transcript and proposed intake fields against source evidence. The language model drafts and explains. Deterministic rules rank eligible synthetic facilities, and users approve the destination and handoff.",
       },
       {
-        title: "Require a fresh review after corrections",
-        text: "A new transcript or intake revision can invalidate a prior facility evaluation, destination approval, or handoff approval. The workflow preserves those earlier decisions in the audit trail and requires affected steps to be reviewed again.",
+        title: "Deploy infrastructure as code",
+        text: "Bicep defines Azure Container Apps, Azure SQL, Container Registry, managed identity, Application Insights, and Log Analytics. GitHub Actions runs tests, lint, and a what-if check before deploys.",
       },
       {
-        title: "Make facility comparisons explainable",
-        text: "For the synthetic walkthrough, availability and required capabilities determine eligibility. The interface explains how distance and capability matches affect the ranking, and the user records the reason for the approved destination.",
-      },
-      {
-        title: "Build and test across local and cloud environments",
-        text: "I helped lead the architecture, backend workflow, frontend integration, Azure releases, and test planning. Bicep defines the Azure infrastructure, Azure SQL stores case history, and local development uses SQLite and deterministic speech and AI mocks. API contracts, scoped pull requests, automated checks, and synthetic walkthroughs helped coordinate the team.",
+        title: "Keep the development environment affordable",
+        text: "Managed identity handles passwordless SQL access. Closing idle connections helps the database auto-pause, containers can scale to zero, and log ingestion is capped.",
       },
     ],
     screenshots: [
@@ -96,11 +102,93 @@ export const projectDetails = {
       },
     ],
     validation:
-      "Automated checks and end-to-end walkthroughs with fictional cases exercised the workflow from narrative capture through approval, simulated handoff, and PDF reporting.",
+      "The project passed 41 backend and 12 frontend tests. Synthetic walkthroughs covered the path from a narrative to a reviewed intake, destination approval, and simulated SBAR handoff.",
     limits:
-      "The invite-only development app uses fictional cases and facilities. Clinical readiness and time savings were outside the evaluation. Future work includes usability testing, stronger provider recovery, validated travel times, and formally approved integrations.",
-    evidenceUrl: "/case-studies/ems-command.pdf",
-    evidenceLabel: "Read the full case study PDF",
+      "The development environment uses fictional cases and facilities. Clinical use, HIPAA compliance, and production integrations are outside its scope. The Azure endpoint is currently unavailable.",
+  },
+  "forensic-analytics-dashboard": {
+    discipline: "Data analysis / Forensic testing",
+    focus: ["analysis"],
+    role: "App development and forensic testing",
+    context: "EY x UMD Swindle in the Age of AI / Stage 2",
+    resultTitle: "Explainable flags for investigation.",
+    ownership:
+      "I built the forensic app. The competition analysis and presentation were team work. Best Data Scientist recognized my individual contribution.",
+    decisions: [
+      {
+        title: "Test chronology and consistency",
+        text: "Look for employee activity before hire dates, sales before product release, and inconsistent invoices and transactions.",
+      },
+      {
+        title: "Use complementary statistical checks",
+        text: "Apply z-scores for workload outliers, interquartile range and a 95th-percentile threshold for discounts, and Benford-style digit diagnostics.",
+      },
+      {
+        title: "Make flags reviewable",
+        text: "Combine checks in a weighted invoice risk score with drilldowns by invoice, employee, product, and customer.",
+      },
+    ],
+    validation:
+      "The app flagged timing violations in 45.2% of invoices and pre-release sales in 818 of 4,673 line items. These figures are outputs from the EY-supplied dataset.",
+    limits:
+      "Flags indicate records for investigation. A fraud determination requires additional evidence.",
+    evidenceUrl: "https://github.com/Photon7777/EY_APP",
+    evidenceLabel: "Investigation logic and source",
+  },
+  "north-peak-coffee": {
+    discipline: "Data analysis / Tableau storytelling",
+    focus: ["analysis"],
+    role: "Analysis and dashboard design",
+    context: "BUDT 705 Data Visualization for Business / Fall 2026",
+    resultTitle: "Two independent estimates converged on 23 openings a year.",
+    ownership:
+      "I led the analysis and design decisions, used AI assistants to help build and debug the workbook, and verified the dashboard figures against the raw data.",
+    decisions: [
+      {
+        title: "Compare new and mature stores",
+        text: "New stores drove 99% of ten-year growth. Older stores grew 3.3% over ten years, and chain growth fell to 1.4% when openings stopped in 2025.",
+      },
+      {
+        title: "Separate demand from pricing",
+        text: "Stores grew quickly in year two and then flattened. Orders per store barely moved while prices rose.",
+      },
+      {
+        title: "Size a plan and test the range",
+        text: "The openings needed to restore 4.2% growth and the 2016 to 2024 average pace both pointed to about 23 a year. Sensitivity runs ranged from 17 to 32. Small-city drive-thrus ranked first, where 70% beat the chain median.",
+      },
+    ],
+    validation:
+      "I rebuilt an 11-view draft into three dashboards after two rounds of instructor feedback and rechecked all 85 dashboard figures against the raw data.",
+    limits:
+      "North Peak Coffee is fictional. The dataset has no cost or rent data, so the recommendation addresses revenue potential. Payback remains unmeasured.",
+  },
+  "nexgen-agentic-platform": {
+    discipline: "Applied AI / Agentic planning",
+    focus: ["ai"],
+    role: "Technical lead / Four-person team",
+    context: "2025 Agentic AI Case Competition",
+    resultTitle:
+      "A syllabus-to-calendar workflow that earned Honorable Mention.",
+    decisions: [
+      {
+        title: "Prioritize assignments",
+        text: "Validate syllabus and assignment inputs, then prioritize tasks by workload and time remaining.",
+      },
+      {
+        title: "Give the agent explicit tools",
+        text: "A LangChain zero-shot agent uses custom tools, OpenAI generation, and conversation memory for planning, summaries, quizzes, and flashcards.",
+      },
+      {
+        title: "Connect the plan to the calendar",
+        text: "The Google Calendar API finds free time and schedules study blocks. The Streamlit interface brings planning and progress tracking together.",
+      },
+    ],
+    validation:
+      "The four-person team delivered the planning app and received Honorable Mention at the competition.",
+    limits:
+      "Study plans depend on the assignments and calendar data available to the app. Generated study materials benefit from student review.",
+    evidenceUrl: "https://github.com/Photon7777/NexGen_Deploy",
+    evidenceLabel: "Agent tools and source",
   },
   mixalyzer: {
     discipline: "Marketing analytics / Applied AI",
@@ -129,33 +217,6 @@ export const projectDetails = {
     evidenceUrl:
       "https://github.com/Photon7777/marketing-mix-optimizer#model-evaluation",
     evidenceLabel: "Model evaluation & methodology",
-  },
-  "nexgen-agentic-platform": {
-    discipline: "Applied AI / Knowledge systems",
-    focus: ["ai", "engineering"],
-    role: "Technical lead / 4-member team",
-    context: "Agentic AI Case Competition 2025",
-    resultTitle: "An agentic learning platform, built as a team.",
-    decisions: [
-      {
-        title: "Separate retrieval from interaction",
-        text: "Knowledge ingestion, vector storage, retrieval, and the Streamlit interface form distinct parts of the learning workflow.",
-      },
-      {
-        title: "Bring context into the response",
-        text: "LangChain, RAG, prompt engineering, and LLM agents support context-aware learning tasks.",
-      },
-      {
-        title: "Own the technical delivery",
-        text: "As technical lead, I coordinated a 4-member team across frontend, backend, prompt workflows, and agent logic.",
-      },
-    ],
-    validation:
-      "The team delivered the full-stack platform and earned Honorable Mention in the Agentic AI Case Competition 2025.",
-    limits:
-      "Retrieval can provide useful context, but generated answers still need review. The case study reports the delivered workflow and competition recognition, without claiming an unmeasured accuracy improvement.",
-    evidenceUrl: "https://github.com/Photon7777/NexGen_Deploy",
-    evidenceLabel: "Agent workflows & source",
   },
 };
 

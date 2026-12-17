@@ -45,14 +45,10 @@ test("project share metadata and source links match each record", () => {
   for (const project of siteData.projects) {
     const meta = getMetadata(`/projects/${project.slug}`);
     assert.ok(meta.title.includes(project.shortTitle));
-    assert.ok(meta.image.endsWith(project.image));
+    assert.ok(meta.image.endsWith(project.image ?? siteData.profileImage));
     assert.equal(meta.description, project.impact);
-    const expectedLinks =
-      project.slug === "ems-command"
-        ? ["Case study PDF"]
-        : ["GitHub", "Demo"];
-    for (const label of expectedLinks)
-      assert.ok(project.links.some((link) => link.label === label));
+    for (const link of project.links)
+      assert.equal(new URL(link.url).protocol, "https:");
   }
   assert.equal(getMetadata("/missing").noindex, true);
   for (const stage of pipelineStages)
@@ -61,10 +57,10 @@ test("project share metadata and source links match each record", () => {
 test("every published image, evidence PDF, and resume reference exists", async () => {
   const files = [
     siteData.profileImage,
-    ...siteData.projects.map((project) => project.image),
+    ...siteData.projects.map((project) => project.image).filter(Boolean),
     ...Object.values(projectDetails).flatMap((detail) => [
       ...(detail.screenshots ?? []).map((screenshot) => screenshot.src),
-      ...(detail.evidenceUrl.startsWith("/") ? [detail.evidenceUrl] : []),
+      ...(detail.evidenceUrl?.startsWith("/") ? [detail.evidenceUrl] : []),
     ]),
     ...siteData.resumeVariants.map((resume) => resume.url),
   ];
@@ -75,16 +71,17 @@ test("portfolio content stays aligned with the current resumes", () => {
   const roles = siteData.experience.map((experience) => experience.role);
   assert.deepEqual(roles, [
     "Research Assistant, Smith Behavioral Lab",
-    "Graduate Teaching Assistant, BMSO 758L - AI and Smart Agents",
-    "AI & Data Analytics Consultant | Microsoft-Sponsored Capstone",
+    "Graduate Teaching Assistant, BMSO 758L: AI and Smart Agents",
+    "AI and Data Analytics Consultant",
+    "Consulting Team Lead, HadtobeHere",
     "Data Analyst",
   ]);
   assert.equal(
     siteData.education[0].degree,
-    "Master of Science, Information Systems and AI",
+    "Master of Science, Information Systems and Artificial Intelligence",
   );
-  assert.equal(siteData.distinctions.length, 3);
-  assert.ok(siteData.skills["Applied AI & Retrieval"].includes("Whisper"));
+  assert.equal(siteData.distinctions.length, 4);
+  assert.ok(siteData.skills["Applied AI"].includes("Whisper"));
   const retailIq = siteData.projects.find(
     (project) => project.slug === "retailiq",
   );

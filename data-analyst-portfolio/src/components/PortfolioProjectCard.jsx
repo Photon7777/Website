@@ -6,6 +6,7 @@ import {
   FiFileText,
 } from "react-icons/fi";
 import SkillBadge from "./SkillBadge";
+import ProjectVisual from "./ProjectVisual";
 
 const projectLinkIcons = { GitHub: FiGithub, "Case study PDF": FiFileText };
 
@@ -26,11 +27,8 @@ export default function PortfolioProjectCard({ project, index, ref }) {
         className={`project-image project-${project.slug}`}
         aria-label={`Read ${project.shortTitle} case study`}
       >
-        <img
-          src={project.image}
-          alt={project.imageAlt}
-          width="1280"
-          height="720"
+        <ProjectVisual
+          project={project}
           loading={index < 2 ? "eager" : "lazy"}
         />
         <span className="image-cta">
@@ -47,7 +45,10 @@ export default function PortfolioProjectCard({ project, index, ref }) {
         </h2>
         <p>{project.impact}</p>
         <div className="skill-list">
-          {project.tech.slice(0, 5).map((tech) => (
+          {(project.slug === "forensic-analytics-dashboard"
+            ? project.tags
+            : project.tech.slice(0, 6)
+          ).map((tech) => (
             <SkillBadge key={tech}>{tech}</SkillBadge>
           ))}
         </div>

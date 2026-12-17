@@ -1,4 +1,4 @@
-import { FiArrowUpRight, FiDownload, FiPhone } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { siteData } from "../data/siteData";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
@@ -18,6 +18,10 @@ export default function AboutPage() {
                 {paragraph}
               </p>
             ))}
+            <div className="about-build">
+              <h2>How I build</h2>
+              <p className="about-paragraph">{siteData.buildApproach}</p>
+            </div>
             <ul className="about-facts" aria-label="Roles and education">
               {siteData.quickFacts.map((fact) => (
                 <li key={fact}>{fact}</li>
@@ -83,6 +87,12 @@ export default function AboutPage() {
                   <h3>{education.degree}</h3>
                   <p>{education.school}</p>
                   <span>{education.location}</span>
+                  {education.gpa && <p>GPA {education.gpa}</p>}
+                  {education.coursework && (
+                    <p className="education-coursework">
+                      <strong>Coursework</strong> {education.coursework}
+                    </p>
+                  )}
                 </article>
               </Reveal>
             ))}
@@ -140,7 +150,11 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <section className="toolkit" id="toolkit" aria-labelledby="toolkit-title">
+          <section
+            className="toolkit"
+            id="toolkit"
+            aria-labelledby="toolkit-title"
+          >
             <div className="toolkit-heading">
               <h3 id="toolkit-title">Technical toolkit</h3>
             </div>
@@ -183,13 +197,6 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-          <a
-            className="text-link phone-link"
-            href={`tel:${siteData.phone.replace(/\D/g, "")}`}
-          >
-            <FiPhone />
-            {siteData.phone}
-          </a>
         </div>
       </section>
       <Contact />
