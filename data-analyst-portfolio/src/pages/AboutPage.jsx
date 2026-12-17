@@ -11,18 +11,14 @@ export default function AboutPage() {
       <section className="section about-intro" id="about">
         <div className="container about-intro-grid">
           <Reveal>
-            <p className="eyebrow">The person behind the work</p>
-            <h1>
-              Curious about data.
-              <br />
-              <span>Focused on its use.</span>
-            </h1>
+            <p className="eyebrow">Analytics / Data engineering / Applied AI</p>
+            <h1>About {siteData.displayName}</h1>
             {siteData.summary.map((paragraph) => (
               <p className="about-paragraph" key={paragraph}>
                 {paragraph}
               </p>
             ))}
-            <ul className="about-facts" aria-label="Current roles and education">
+            <ul className="about-facts" aria-label="Roles and education">
               {siteData.quickFacts.map((fact) => (
                 <li key={fact}>{fact}</li>
               ))}
@@ -144,10 +140,9 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <div className="toolkit">
+          <section className="toolkit" id="toolkit" aria-labelledby="toolkit-title">
             <div className="toolkit-heading">
-              <h3>Technical toolkit</h3>
-              <p>The complete stack represented across my current resumes.</p>
+              <h3 id="toolkit-title">Technical toolkit</h3>
             </div>
             <div className="toolkit-grid">
               {Object.entries(siteData.skills)
@@ -159,7 +154,7 @@ export default function AboutPage() {
                   </article>
                 ))}
             </div>
-          </div>
+          </section>
         </div>
       </section>
       <section className="section" id="resumes">

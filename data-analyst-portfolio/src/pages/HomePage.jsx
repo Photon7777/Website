@@ -16,13 +16,16 @@ import Contact from "../components/Contact";
 import ButtonLink from "../components/ButtonLink";
 export default function HomePage() {
   const reduced = useReducedMotion();
+  const featuredProjects = siteData.projects.filter(
+    (project) => project.featuredOutcome,
+  );
   return (
     <>
       <section className="intro">
         <div className="container">
           <div className="intro-top">
             <p className="eyebrow">Analytics / Engineering / Applied AI</p>
-            <span className="location-label">College Park, MD</span>
+            <span className="location-label">{siteData.location}</span>
           </div>
           <Motion.div
             initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -53,10 +56,7 @@ export default function HomePage() {
                 <br />
                 <span>better decisions.</span>
               </h2>
-              <p>
-                From reliable SQL pipelines and tested data models to dashboards
-                and AI tools people can act on.
-              </p>
+              <p>{siteData.heroLead}</p>
             </div>
             <div className="intro-actions">
               <ButtonLink
@@ -98,7 +98,7 @@ export default function HomePage() {
           </Motion.div>
           <div className="intro-bottom">
             <span>
-              Data Analyst <b>/</b> Analytics Engineer <b>/</b> Data Engineer
+              {siteData.targetRoleTitles.join(" / ")}
             </span>
             <a href="#selected-work">
               Selected work <FiArrowDown aria-hidden="true" />
@@ -112,7 +112,7 @@ export default function HomePage() {
             <SectionHeading
               number="01"
               title="Selected work"
-              description="Built to answer real questions."
+              description="Retail analytics and AI-assisted workflows"
             >
               <a className="text-link" href="/projects">
                 All projects <FiArrowUpRight />
@@ -120,7 +120,7 @@ export default function HomePage() {
             </SectionHeading>
           </Reveal>
           <div className="selected-grid">
-            {siteData.projects.slice(0, 2).map((project, index) => (
+            {featuredProjects.map((project, index) => (
               <Reveal key={project.slug} delay={index * 0.08}>
                 <a
                   className="selected-project"
@@ -147,11 +147,7 @@ export default function HomePage() {
                   <h3>{project.shortTitle}</h3>
                   <p>{project.caseStudy.problem}</p>
                   <div className="selected-outcome">
-                    <span>
-                      {index === 0
-                        ? "421K sales rows / 77 declared dbt checks"
-                        : "Best Data Scientist / EY x UMD"}
-                    </span>
+                    <span>{project.featuredOutcome}</span>
                     <FiArrowRight aria-hidden="true" />
                   </div>
                 </a>
@@ -163,23 +159,17 @@ export default function HomePage() {
       <section className="proof-band">
         <div className="container proof-grid">
           <Reveal>
-            <p className="eyebrow">Experience that translates</p>
+            <p className="eyebrow">Impact at Mathco</p>
             <a className="text-link" href="/about#experience">
               My background <FiArrowUpRight />
             </a>
           </Reveal>
-          <Reveal delay={0.05}>
-            <strong>2 years</strong>
-            <p>Of industry retail analytics experience</p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <strong>$20M</strong>
-            <p>Growth opportunities identified at Mathco</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <strong>60%</strong>
-            <p>Reduction in recurring pipeline errors</p>
-          </Reveal>
+          {siteData.metrics.map((metric, index) => (
+            <Reveal key={metric.label} delay={(index + 1) * 0.05}>
+              <strong>{metric.value}</strong>
+              <p>{metric.detail}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
       <section className="section" id="skills">
@@ -188,14 +178,10 @@ export default function HomePage() {
             <SectionHeading
               number="02"
               title="Capabilities"
-              description="From raw data to a useful answer."
+              description="Skills"
             />
-            <p className="section-intro">
-              A connected toolkit for building, validating, and explaining data
-              products.
-            </p>
-            <a className="text-link" href="/about">
-              More about me <FiArrowUpRight />
+            <a className="text-link" href="/about#toolkit">
+              Full technical toolkit <FiArrowUpRight />
             </a>
           </Reveal>
           <div className="skill-rows">
@@ -205,7 +191,7 @@ export default function HomePage() {
                   <div className="skill-row-title">
                     <h3>{group.title}</h3>
                     <a
-                      href={`/projects?focus=${index === 3 ? "ai" : ["analysis", "analytics", "engineering"][index]}`}
+                      href={`/projects?focus=${group.focus}`}
                       aria-label={`See ${group.title} projects`}
                     >
                       <FiArrowUpRight />

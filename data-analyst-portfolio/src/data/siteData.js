@@ -1,48 +1,38 @@
 export const siteData = {
   name: "Sai Praneeth Kathi Moksha Gnana",
   displayName: "Sai Praneeth",
-  roleHeadline: "Data Analyst | Data Engineer | Analytics Engineer",
-  headline:
-    "End-to-end data products | SQL pipelines • dbt • dashboards • AI analytics",
+  targetRoleTitles: ["Data Analyst", "Analytics Engineer", "Data Engineer"],
   location: "College Park, MD",
   availability: "Seeking full-time data roles starting after December 2026.",
   phone: "(240) 886-7483",
   email: "lakhrav@umd.edu",
   linkedin: "https://www.linkedin.com/in/sai-praneeth-kmg",
   github: "https://github.com/Photon7777",
-  resumeUrl: "/Resume_Sai_Praneeth_Kathi_Moksha_Gnana_Data_Analyst.pdf",
   profileImage: "/profile-photo.webp",
-  heroHook:
-    "I build data products that turn messy business questions into trusted decisions.",
   heroLead:
-    "I work across analytics, engineering, and applied AI: SQL models, dbt quality checks, orchestration, dashboards, and decision tools that recruiters can inspect from live apps or GitHub.",
+    "I build SQL pipelines, tested data models, and dashboards. I also build Azure applications that bring human review into AI-assisted workflows.",
 
   metrics: [
     {
-      label: "Experience",
-      value: "2 years",
-      detail: "of industry retail analytics experience",
-    },
-    {
-      label: "RetailIQ Scale",
-      value: "421K",
-      detail: "sales rows modeled across 45 stores",
+      label: "Business Impact",
+      value: "$20M",
+      detail: "In growth opportunities validated by Mathco stakeholders",
     },
     {
       label: "Data Quality",
-      value: "77",
-      detail: "declared dbt checks in the public repository",
+      value: "60%",
+      detail: "Reduction in recurring pipeline errors",
     },
     {
-      label: "Business Impact",
-      value: "$20M",
-      detail: "growth opportunities surfaced",
+      label: "Reporting Turnaround",
+      value: "6 hours",
+      detail: "Reporting turnaround, down from 2 days",
     },
   ],
 
   summary: [
-    "I am an MS in Information Systems and AI candidate at UMD Smith with 2 years of industry experience in retail analytics, alongside current work as a behavioral research assistant, AI teaching assistant, and AI & Data Analytics Consultant on a Microsoft-sponsored capstone.",
-    "I build reliable data products end to end: cloud ingestion and orchestration, governed models, validation frameworks, predictive models, dashboards, and agentic AI applications across retail, forensic, healthcare, and research workflows.",
+    "At Mathco, I built SQL and Python workflows that turned data from more than 20 retail vendors into reliable reporting. At UMD Smith, I support behavioral research and help graduate students build and test AI applications.",
+    "I helped lead the five-person team behind EMS Command, a Microsoft-sponsored capstone that moved from a local prototype to an Azure development app. My work spanned system architecture, backend workflow, frontend integration, cloud deployment, and testing.",
   ],
 
   education: [
@@ -62,10 +52,10 @@ export const siteData = {
   ],
 
   quickFacts: [
-    "MS in Information Systems and AI candidate at UMD Smith, graduating Dec 2026",
+    "MS in Information Systems and AI, UMD Smith | Dec 2026",
     "Research Assistant, Smith Behavioral Lab",
     "Graduate Teaching Assistant, AI and Smart Agents",
-    "AI & Data Analytics Consultant, Microsoft-sponsored capstone",
+    "Project lead and full-stack developer, EMS Command",
   ],
 
   targetRoles: [
@@ -95,10 +85,10 @@ export const siteData = {
     {
       title: "Data Engineer",
       summary:
-        "Designs ingestion and orchestration workflows that move data reliably into analytics-ready platforms.",
+        "Designs ingestion, orchestration, and cloud deployment workflows for data products.",
       evidence:
-        "RetailIQ uses a 9-step Airflow DAG, Kafka streaming layer, Docker, and Google Cloud Run deployment.",
-      tools: ["Airflow", "Kafka", "Docker", "GCP", "Cloud Run", "BigQuery"],
+        "RetailIQ uses a 9-step Airflow DAG and runs on Cloud Run. EMS Command uses Azure SQL and Azure Container Apps with infrastructure defined in Bicep.",
+      tools: ["Airflow", "Kafka", "Docker", "GCP", "Azure", "Bicep"],
     },
   ],
 
@@ -128,7 +118,8 @@ export const siteData = {
 
   skillMatrix: [
     {
-      title: "Analytics",
+      title: "Data Analysis & BI",
+      focus: "analysis",
       items: [
         "SQL",
         "Python",
@@ -141,6 +132,7 @@ export const siteData = {
     },
     {
       title: "Analytics Engineering",
+      focus: "analytics",
       items: [
         "dbt",
         "Snowflake",
@@ -151,43 +143,49 @@ export const siteData = {
       ],
     },
     {
-      title: "Data Engineering",
+      title: "Data Engineering & Cloud",
+      focus: "engineering",
       items: [
         "Airflow",
         "Kafka",
         "Docker",
-        "PySpark",
         "Cloud Run",
-        "GCP",
-        "Azure",
+        "Azure SQL",
+        "Azure Container Apps",
+        "Bicep",
         "ETL/ELT",
       ],
     },
     {
-      title: "AI / ML Analytics",
+      title: "Applied AI & ML",
+      focus: "ai",
       items: [
         "RAG",
         "LangChain",
-        "LlamaIndex",
-        "ChromaDB / FAISS",
-        "OpenAI & Anthropic APIs",
-        "Prompt Engineering",
+        "scikit-learn",
+        "Azure OpenAI",
+        "Azure AI Speech",
+        "Human review of AI drafts",
       ],
     },
   ],
 
   skills: {
-    "Languages & Frameworks": [
+    "Languages & Application Development": [
       "SQL",
       "Python",
       "R",
       "JavaScript",
+      "TypeScript",
       "React",
+      "Fluent UI",
       "FastAPI",
+      "SQLAlchemy",
     ],
     "Databases & Warehouses": [
       "BigQuery",
       "Snowflake",
+      "Azure SQL",
       "MySQL",
       "MongoDB",
       "SQLite",
@@ -212,7 +210,9 @@ export const siteData = {
       "spaCy",
       "Sentence Transformers",
     ],
-    "LLM, RAG & Agentic AI": [
+    "Applied AI & Retrieval": [
+      "Azure OpenAI",
+      "Azure AI Speech",
       "LangChain",
       "LlamaIndex",
       "ChromaDB",
@@ -223,10 +223,7 @@ export const siteData = {
       "Ollama",
       "Whisper",
     ],
-    "Cloud, Automation & Dev Tools": [
-      "GCP",
-      "Azure",
-      "Docker",
+    "Data Engineering & Quality": [
       "Airflow",
       "Kafka",
       "dbt",
@@ -234,7 +231,16 @@ export const siteData = {
       "Data Modeling",
       "Data Validation",
       "QA Automation",
+    ],
+    "Cloud, CI/CD & Dev Tools": [
+      "GCP",
+      "Azure",
+      "Docker",
       "Cloud Run",
+      "Azure Container Apps",
+      "Azure Maps",
+      "Bicep",
+      "GitHub Actions",
       "Copilot Studio",
       "Power Automate",
       "Dataverse",
@@ -245,24 +251,13 @@ export const siteData = {
     "Soft Skills": [
       "Stakeholder Communication",
       "Cross-functional Collaboration",
-      "Problem Solving",
+      "Technical Leadership",
+      "Team Coordination",
       "Technical Mentoring",
-      "Research Documentation",
-      "Protocol Adherence",
-      "Quality Assurance",
+      "Test Planning",
+      "Technical Documentation",
     ],
   },
-
-  featuredSkills: [
-    "SQL",
-    "Python",
-    "BigQuery",
-    "Snowflake",
-    "dbt",
-    "Airflow",
-    "Kafka",
-    "Tableau",
-  ],
 
   experience: [
     {
@@ -312,18 +307,20 @@ export const siteData = {
       location: "College Park, MD, United States",
       period: "Jan 2026 - Present",
       bullets: [
-        "Designed a five-agent EMS coordination system spanning four workflow stages and 13 core data entities, producing the ERD, DFD, CRUD matrix, data-warehouse requirements, and Azure and Copilot Studio migration architecture.",
-        "Built and deployed a React/Vite, FastAPI, SQLite, Ollama, and Whisper prototype supporting live transcription, structured extraction, facility routing, human approvals, SBAR generation, audit trails, and FHIR/PDF exports.",
+        "Helped lead a five-person team from a local prototype to an Azure development app. Contributed to system architecture, backend workflows, frontend integration, cloud releases, and test planning.",
+        "Built a React and TypeScript interface backed by FastAPI and Azure SQL. Integrated Azure AI Speech and Azure OpenAI so users could verify source evidence before approving a simulated intake, destination, or SBAR handoff.",
+        "Tracked revisions so late corrections trigger a new review of affected approvals. Preserved prior decisions in the audit trail and generated versioned PDF reports. Used Bicep and automated checks to support releases.",
       ],
       tools: [
-        "Azure",
-        "Copilot Studio",
         "React",
+        "TypeScript",
         "FastAPI",
-        "SQLite",
-        "Ollama",
-        "Whisper",
-        "Data Modeling",
+        "Azure SQL",
+        "Azure Container Apps",
+        "Azure AI Speech",
+        "Azure OpenAI",
+        "Bicep",
+        "GitHub Actions",
       ],
     },
     {
@@ -416,7 +413,7 @@ export const siteData = {
           url: "https://retailiq-demand-intelligence-420746557396.us-central1.run.app/",
         },
       ],
-      featured: true,
+      featuredOutcome: "421K sales rows / 77 declared dbt checks",
     },
     {
       title: "Forensic Analytics Dashboard",
@@ -467,7 +464,6 @@ export const siteData = {
         { label: "GitHub", url: "https://github.com/Photon7777/EY_APP" },
         { label: "Demo", url: "https://eyforensic.streamlit.app/" },
       ],
-      featured: true,
     },
     {
       title: "EMS Command",
@@ -512,11 +508,8 @@ export const siteData = {
           label: "Case study PDF",
           url: "/case-studies/ems-command.pdf",
         },
-        {
-          label: "Invite-only app",
-          url: "https://web-ems-command-dev.wittydesert-a8cc1955.westus.azurecontainerapps.io/",
-        },
       ],
+      featuredOutcome: "Five-person capstone / Azure deployment",
     },
     {
       title: "Mixalyzer - Marketing Mix Optimizer",
@@ -574,7 +567,6 @@ export const siteData = {
         },
         { label: "Demo", url: "https://mixalyzer.streamlit.app/" },
       ],
-      featured: true,
     },
     {
       title: "NexGen Agentic Platform",

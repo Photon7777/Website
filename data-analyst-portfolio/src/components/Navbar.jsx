@@ -7,10 +7,10 @@ const items = [
   { label: "Projects", href: "/projects", path: "/projects" },
   { label: "About", href: "/about", path: "/about" },
   { label: "Skills", href: "/#skills", hash: "#skills" },
-  { label: "Contact", href: "/#contact", hash: "#contact" },
+  { label: "Contact", href: "#contact", hash: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ hasContact }) {
   const [open, setOpen] = useState(false);
   const [hash, setHash] = useState(window.location.hash);
   const path = window.location.pathname.replace(/\/$/, "") || "/";
@@ -23,9 +23,9 @@ export default function Navbar() {
       setOpen(false);
     };
     const trackSection = () => {
-      if (window.location.pathname !== "/") return;
       const anchor = Math.min(window.innerHeight * 0.3, 200);
-      const current = ["contact", "skills"].find((id) => {
+      const sections = path === "/" ? ["contact", "skills"] : ["contact"];
+      const current = sections.find((id) => {
         const bounds = document.getElementById(id)?.getBoundingClientRect();
         return bounds && bounds.top <= anchor && bounds.bottom > anchor;
       });
@@ -39,7 +39,9 @@ export default function Navbar() {
       window.removeEventListener("hashchange", update);
       window.removeEventListener("scroll", trackSection);
     };
-  }, []);
+  }, [path]);
+  const itemHref = (item) =>
+    item.hash === "#contact" && !hasContact ? "/#contact" : item.href;
   return (
     <header className="nav" id="top">
       <div className="container nav-inner">
@@ -52,14 +54,15 @@ export default function Navbar() {
         <nav className="nav-links" aria-label="Main navigation">
           {items.map((item) => {
             const active = item.hash
-              ? path === "/" && hash === item.hash
+              ? hash === item.hash
               : item.path === "/"
                 ? path === "/" && !["#skills", "#contact"].includes(hash)
-                : path.startsWith(item.path);
+                : hash !== "#contact" &&
+                  (path === item.path || path.startsWith(`${item.path}/`));
             return (
               <a
                 key={item.label}
-                href={item.href}
+                href={itemHref(item)}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -88,7 +91,7 @@ export default function Navbar() {
         inert={!open}
       >
         {items.map((item) => (
-          <a key={item.label} href={item.href} onClick={() => setOpen(false)}>
+          <a key={item.label} href={itemHref(item)} onClick={() => setOpen(false)}>
             {item.label}
             <FiArrowUpRight aria-hidden="true" />
           </a>

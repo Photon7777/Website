@@ -53,7 +53,7 @@ export default function CaseStudyPage({ project }) {
                   return (
                     <a
                       key={link.label}
-                      className={`btn ${["GitHub", "Invite-only app"].includes(link.label) ? "btn-ghost" : ""}`}
+                      className={`btn ${link.label === "GitHub" ? "btn-ghost" : ""}`}
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"

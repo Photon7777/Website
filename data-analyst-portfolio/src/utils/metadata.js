@@ -12,7 +12,7 @@ export function getMetadata(pathname) {
   const defaults = {
     title: "Sai Praneeth | Data Analytics & Engineering",
     description:
-      "Data analysis, analytics engineering, and data engineering by Sai Praneeth. Explore working products, technical case studies, and role-specific resumes.",
+      "Sai Praneeth builds SQL pipelines, tested data models, dashboards, and Azure apps with human review. Explore project case studies and role-specific resumes.",
     image: siteOrigin + siteData.profileImage,
     url: siteOrigin + (pathname.replace(/\/+$/, "") || "/"),
     type: "website",
@@ -38,7 +38,7 @@ export function getMetadata(pathname) {
       ...defaults,
       title: "About & Experience | Sai Praneeth",
       description:
-        "MS Information Systems and AI candidate at UMD Smith with experience in retail analytics, behavioral research, AI instruction, and a Microsoft-sponsored healthcare capstone.",
+        "Sai Praneeth's experience in retail analytics, behavioral research, AI teaching, and technical leadership on the Microsoft-sponsored EMS Command capstone.",
     };
   if (route.type === "not-found")
     return {

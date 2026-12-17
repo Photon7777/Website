@@ -49,7 +49,7 @@ test("project share metadata and source links match each record", () => {
     assert.equal(meta.description, project.impact);
     const expectedLinks =
       project.slug === "ems-command"
-        ? ["Case study PDF", "Invite-only app"]
+        ? ["Case study PDF"]
         : ["GitHub", "Demo"];
     for (const label of expectedLinks)
       assert.ok(project.links.some((link) => link.label === label));
@@ -84,7 +84,7 @@ test("portfolio content stays aligned with the current resumes", () => {
     "Master of Science, Information Systems and AI",
   );
   assert.equal(siteData.distinctions.length, 3);
-  assert.ok(siteData.skills["LLM, RAG & Agentic AI"].includes("Whisper"));
+  assert.ok(siteData.skills["Applied AI & Retrieval"].includes("Whisper"));
   const retailIq = siteData.projects.find(
     (project) => project.slug === "retailiq",
   );

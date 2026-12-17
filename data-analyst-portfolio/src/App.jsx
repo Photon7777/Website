@@ -24,18 +24,30 @@ export default function App() {
         window.location.pathname,
         window.location.hash,
       );
-      if (destination) window.location.replace(destination);
+      if (destination) {
+        window.location.replace(destination);
+        return true;
+      }
+      return false;
     };
-    redirect();
+    const anchor = redirect()
+      ? null
+      : document.getElementById(window.location.hash.slice(1));
+    const scrollFrame = anchor
+      ? requestAnimationFrame(() => anchor.scrollIntoView({ behavior: "instant" }))
+      : null;
     window.addEventListener("hashchange", redirect);
-    return () => window.removeEventListener("hashchange", redirect);
+    return () => {
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
+      window.removeEventListener("hashchange", redirect);
+    };
   }, []);
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navbar />
+      <Navbar hasContact={route.type !== "not-found"} />
       {route.type === "project" && <ReadingProgress />}
       <main id="main" tabIndex={-1}>
         {route.type === "home" && <HomePage />}
