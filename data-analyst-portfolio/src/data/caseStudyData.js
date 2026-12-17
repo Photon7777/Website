@@ -54,6 +54,54 @@ export const projectDetails = {
     evidenceUrl: "https://github.com/Photon7777/EY_APP",
     evidenceLabel: "Investigation logic & source",
   },
+  "ems-command": {
+    discipline: "Applied AI / Cloud engineering",
+    focus: ["ai", "engineering"],
+    role: "Project lead & full-stack developer",
+    context: "UMD Smith MSIS client capstone",
+    resultTitle: "A working walkthrough from narrative to reviewed handoff.",
+    decisions: [
+      {
+        title: "Keep AI drafts tied to their source",
+        text: "The interface shows evidence alongside proposed intake fields so a person can correct and verify them. The FastAPI backend enforces EMT, administrator, and read-only observer permissions and records who took each action.",
+      },
+      {
+        title: "Require a fresh review after corrections",
+        text: "A new transcript or intake revision can invalidate a prior facility evaluation, destination approval, or handoff approval. The workflow preserves those earlier decisions in the audit trail and requires affected steps to be reviewed again.",
+      },
+      {
+        title: "Make facility comparisons explainable",
+        text: "For the synthetic walkthrough, availability and required capabilities determine eligibility. The interface explains how distance and capability matches affect the ranking, and the user records the reason for the approved destination.",
+      },
+      {
+        title: "Build and test across local and cloud environments",
+        text: "I helped lead the architecture, backend workflow, frontend integration, Azure releases, and test planning. Bicep defines the Azure infrastructure, Azure SQL stores case history, and local development uses SQLite and deterministic speech and AI mocks. API contracts, scoped pull requests, automated checks, and synthetic walkthroughs helped coordinate the team.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/project-images/ems-command-facilities.webp",
+        alt: "Ranked synthetic facility choices with eligibility details and a destination approval rationale field",
+        caption: "Facility selection and approval rationale",
+      },
+      {
+        src: "/project-images/ems-command-handoff.webp",
+        alt: "Approved synthetic SBAR handoff with Situation, Background, Assessment, and Recommendation sections",
+        caption: "Four-part SBAR handoff",
+      },
+      {
+        src: "/project-images/ems-command-administration.webp",
+        alt: "Administrator workspace with synthetic case counts, facility status, and cases needing attention",
+        caption: "Administrator case oversight",
+      },
+    ],
+    validation:
+      "Automated checks and end-to-end walkthroughs with fictional cases exercised the workflow from narrative capture through approval, simulated handoff, and PDF reporting.",
+    limits:
+      "The invite-only development app uses fictional cases and facilities. Clinical readiness and time savings were outside the evaluation. Future work includes usability testing, stronger provider recovery, validated travel times, and formally approved integrations.",
+    evidenceUrl: "/case-studies/ems-command.pdf",
+    evidenceLabel: "Read the full case study PDF",
+  },
   mixalyzer: {
     discipline: "Marketing analytics / Applied AI",
     focus: ["analysis", "ai"],

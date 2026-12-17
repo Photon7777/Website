@@ -1,6 +1,7 @@
 import {
   FiArrowLeft,
   FiArrowUpRight,
+  FiFileText,
   FiGithub,
   FiExternalLink,
 } from "react-icons/fi";
@@ -14,8 +15,13 @@ import LivePreview from "../components/LivePreview";
 import SectionHeading from "../components/SectionHeading";
 import Contact from "../components/Contact";
 
+const caseLinkLabels = { GitHub: "Source code", Demo: "Live app" };
+const caseLinkIcons = { GitHub: FiGithub, "Case study PDF": FiFileText };
+
 export default function CaseStudyPage({ project }) {
   const detail = projectDetails[project.slug];
+  const hasAdditionalSection =
+    ["retailiq", "mixalyzer"].includes(project.slug) || detail.screenshots?.length;
   const next =
     siteData.projects[
       (siteData.projects.indexOf(project) + 1) % siteData.projects.length
@@ -42,22 +48,21 @@ export default function CaseStudyPage({ project }) {
                 <p>{detail.context}</p>
               </div>
               <div className="case-links">
-                {project.links.map((link) => (
-                  <a
-                    key={link.label}
-                    className={`btn ${link.label === "GitHub" ? "btn-ghost" : ""}`}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.label === "GitHub" ? (
-                      <FiGithub />
-                    ) : (
-                      <FiExternalLink />
-                    )}
-                    {link.label === "Demo" ? "Live app" : "Source code"}
-                  </a>
-                ))}
+                {project.links.map((link) => {
+                  const Icon = caseLinkIcons[link.label] ?? FiExternalLink;
+                  return (
+                    <a
+                      key={link.label}
+                      className={`btn ${["GitHub", "Invite-only app"].includes(link.label) ? "btn-ghost" : ""}`}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon aria-hidden="true" />
+                      {caseLinkLabels[link.label] ?? link.label}
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
@@ -67,7 +72,7 @@ export default function CaseStudyPage({ project }) {
         <ImageViewer
           src={project.image}
           alt={project.imageAlt}
-          caption={project.title}
+          caption={project.imageCaption ?? project.title}
           priority
         />
       </div>
@@ -83,6 +88,9 @@ export default function CaseStudyPage({ project }) {
               )}
               {project.slug === "mixalyzer" && (
                 <a href="#live-demo">Live preview</a>
+              )}
+              {detail.screenshots?.length > 0 && (
+                <a href="#screenshots">Application screens</a>
               )}
               <a href="#outcomes">Outcomes & validation</a>
             </nav>
@@ -148,13 +156,27 @@ export default function CaseStudyPage({ project }) {
           </div>
         </section>
       )}
+      {detail.screenshots?.length > 0 && (
+        <section className="section ruled-section" id="screenshots">
+          <div className="container">
+            <SectionHeading
+              number="03"
+              title="Application screens"
+              description="A walkthrough with fictional cases"
+            />
+            <div className="case-screenshot-grid">
+              {detail.screenshots.map((screenshot) => (
+                <ImageViewer key={screenshot.src} {...screenshot} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section" id="outcomes">
         <div className="container">
           <Reveal>
             <SectionHeading
-              number={
-                ["retailiq", "mixalyzer"].includes(project.slug) ? "04" : "03"
-              }
+              number={hasAdditionalSection ? "04" : "03"}
               title="Outcomes & validation"
               description={detail.resultTitle}
             />

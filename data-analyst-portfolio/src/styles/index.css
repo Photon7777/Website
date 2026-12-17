@@ -963,7 +963,16 @@ summary:focus-visible {
 }
 .case-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+}
+.case-screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+.case-screenshot-grid .screenshot-button {
+  padding: 8px;
 }
 .screenshot-figure {
   margin: 0;
@@ -1546,6 +1555,10 @@ body:has(dialog[open]) {
   font-size: 10px;
   font-weight: 500;
   color: var(--accent);
+}
+.experience-project-link {
+  margin-top: 16px;
+  font-size: 12px;
 }
 .education-band {
   background: var(--surface);

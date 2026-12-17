@@ -30,7 +30,7 @@ export function getMetadata(pathname) {
       ...defaults,
       title: "Projects | Sai Praneeth",
       description:
-        "Explore RetailIQ, Forensic Analytics, Mixalyzer, and NexGen: data products with live demos, source code, and technical case studies.",
+        "Explore RetailIQ, Forensic Analytics, EMS Command, Mixalyzer, and NexGen through technical case studies, product screenshots, demos, and source links.",
       image: siteOrigin + siteData.projects[0].image,
     };
   if (route.type === "about")

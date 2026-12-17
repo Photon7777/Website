@@ -1,6 +1,14 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
-import { FiArrowUpRight, FiGithub, FiExternalLink } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiGithub,
+  FiExternalLink,
+  FiFileText,
+} from "react-icons/fi";
 import SkillBadge from "./SkillBadge";
+
+const projectLinkIcons = { GitHub: FiGithub, "Case study PDF": FiFileText };
+
 export default function PortfolioProjectCard({ project, index, ref }) {
   const reduced = useReducedMotion();
   return (
@@ -48,19 +56,22 @@ export default function PortfolioProjectCard({ project, index, ref }) {
             Read case study <FiArrowUpRight />
           </a>
           <div>
-            {project.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.shortTitle} ${link.label}`}
-                title={link.label}
-              >
-                {link.label === "GitHub" ? <FiGithub /> : <FiExternalLink />}
-                <span>{link.label}</span>
-              </a>
-            ))}
+            {project.links.map((link) => {
+              const Icon = projectLinkIcons[link.label] ?? FiExternalLink;
+              return (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.shortTitle} ${link.label}`}
+                  title={link.label}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

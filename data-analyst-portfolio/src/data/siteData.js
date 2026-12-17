@@ -305,6 +305,10 @@ export const siteData = {
     {
       company: "Microsoft | UMD Smith Capstone",
       role: "AI & Data Analytics Consultant | Microsoft-Sponsored Capstone",
+      caseStudyLink: {
+        href: "/projects/ems-command",
+        label: "EMS Command case study",
+      },
       location: "College Park, MD, United States",
       period: "Jan 2026 - Present",
       bullets: [
@@ -464,6 +468,55 @@ export const siteData = {
         { label: "Demo", url: "https://eyforensic.streamlit.app/" },
       ],
       featured: true,
+    },
+    {
+      title: "EMS Command",
+      shortTitle: "EMS Command",
+      slug: "ems-command",
+      badge: "UMD Smith capstone",
+      image: "/project-images/ems-command-intake.webp",
+      imageAlt:
+        "EMS Command with a synthetic case transcript, reviewed clinical fields, and an audit timeline",
+      imageCaption: "Narrative evidence and reviewed fields",
+      tags: ["Applied AI", "Cloud Engineering", "Workflow Design"],
+      highlights: [
+        { label: "Team members", value: "5" },
+        { label: "Handoff sections", value: "4" },
+        { label: "Demonstration data", value: "Synthetic" },
+      ],
+      impact:
+        "Helped lead a five-person capstone team in building an Azure application that turns fictional EMS narratives into reviewed intake records, structured handoffs, and versioned PDF reports.",
+      description:
+        "An EMS handoff combines information collected at different times. Re-entering it can introduce omissions, and a late change can leave an approved decision based on an earlier version of the record.",
+      caseStudy: {
+        problem: "Keep the handoff in sync when the case changes.",
+        approach:
+          "An invited user records, uploads, or types a narrative. Azure AI Speech transcribes audio and Azure OpenAI proposes structured fields with source evidence for review. The user adds vitals and treatments, reviews ranked fictional facilities, approves a destination with a reason, and edits the Situation, Background, Assessment, and Recommendation (SBAR) handoff. The workspace records the simulated handoff and saves a versioned PDF and audit history.",
+      },
+      tech: [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "Azure SQL",
+        "Azure OpenAI",
+        "Fluent UI",
+        "SQLAlchemy",
+        "Azure Container Apps",
+        "Azure AI Speech",
+        "Azure Maps",
+        "Bicep",
+        "GitHub Actions",
+      ],
+      links: [
+        {
+          label: "Case study PDF",
+          url: "/case-studies/ems-command.pdf",
+        },
+        {
+          label: "Invite-only app",
+          url: "https://web-ems-command-dev.wittydesert-a8cc1955.westus.azurecontainerapps.io/",
+        },
+      ],
     },
     {
       title: "Mixalyzer - Marketing Mix Optimizer",

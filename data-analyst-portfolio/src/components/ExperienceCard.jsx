@@ -1,4 +1,4 @@
-import { FiBriefcase, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiBriefcase, FiMapPin } from "react-icons/fi";
 
 export default function ExperienceCard({ experience }) {
   return (
@@ -35,6 +35,14 @@ export default function ExperienceCard({ experience }) {
             ))}
           </div>
         ) : null}
+        {experience.caseStudyLink && (
+          <a
+            className="text-link experience-project-link"
+            href={experience.caseStudyLink.href}
+          >
+            {experience.caseStudyLink.label} <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
       </div>
     </article>
   );

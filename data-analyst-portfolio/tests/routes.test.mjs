@@ -47,17 +47,25 @@ test("project share metadata and source links match each record", () => {
     assert.ok(meta.title.includes(project.shortTitle));
     assert.ok(meta.image.endsWith(project.image));
     assert.equal(meta.description, project.impact);
-    assert.ok(project.links.some((link) => link.label === "GitHub"));
-    assert.ok(project.links.some((link) => link.label === "Demo"));
+    const expectedLinks =
+      project.slug === "ems-command"
+        ? ["Case study PDF", "Invite-only app"]
+        : ["GitHub", "Demo"];
+    for (const label of expectedLinks)
+      assert.ok(project.links.some((link) => link.label === label));
   }
   assert.equal(getMetadata("/missing").noindex, true);
   for (const stage of pipelineStages)
     assert.ok(stage.source.endsWith(stage.file));
 });
-test("every published image and resume reference exists", async () => {
+test("every published image, evidence PDF, and resume reference exists", async () => {
   const files = [
     siteData.profileImage,
     ...siteData.projects.map((project) => project.image),
+    ...Object.values(projectDetails).flatMap((detail) => [
+      ...(detail.screenshots ?? []).map((screenshot) => screenshot.src),
+      ...(detail.evidenceUrl.startsWith("/") ? [detail.evidenceUrl] : []),
+    ]),
     ...siteData.resumeVariants.map((resume) => resume.url),
   ];
   for (const file of files)

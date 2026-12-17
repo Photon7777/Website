@@ -45,7 +45,7 @@ export default function ProjectsPage() {
       <section className="page-intro">
         <div className="container">
           <Reveal>
-            <p className="eyebrow">Portfolio / 04 projects</p>
+            <p className="eyebrow">Portfolio</p>
             <h1>
               Questions to answer.
               <br />
@@ -53,8 +53,8 @@ export default function ProjectsPage() {
             </h1>
             <div className="page-intro-bottom">
               <p>
-                Retail intelligence, forensic analysis, marketing decisions, and
-                AI learning. A closer look at what I built and why.
+                Retail intelligence, forensic analysis, marketing decisions,
+                AI-assisted learning, and emergency handoff workflows.
               </p>
               <a
                 className="text-link"
